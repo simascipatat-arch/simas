@@ -1,0 +1,23 @@
+{% extends "admin/base.html" %}
+{% block content %}
+
+<h2>Tambah Kegiatan</h2>
+
+<form method="post" enctype="multipart/form-data">
+
+    <label>Judul Kegiatan</label><br>
+    <input type="text" name="judul" required><br><br>
+
+    <label>Deskripsi</label><br>
+    <textarea name="deskripsi" required></textarea><br><br>
+
+    <label>Tanggal</label><br>
+    <input type="date" name="tanggal" required><br><br>
+
+    <label>Foto (Bisa banyak):</label><br>
+    <input type="file" name="photos[]" multiple>
+
+    <button type="submit">Simpan</button>
+</form>
+
+{% endblock %}

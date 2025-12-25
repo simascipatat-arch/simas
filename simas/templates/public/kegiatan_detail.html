@@ -1,0 +1,34 @@
+{% extends "public/base.html" %}
+{% block content %}
+
+<section class="section">
+  <div class="detail-wrapper">
+
+    <h1 class="detail-title">{{ kegiatan.judul }}</h1>
+    <p class="detail-date">{{ kegiatan.tanggal }}</p>
+
+    <!-- GALERI FOTO -->
+    <div class="detail-gallery">
+      {% set fotos = get_foto(kegiatan.id) %}
+      {% if fotos %}
+        {% for f in fotos %}
+          <img src="{{ get_path_kegiatan(f) }}">
+        {% endfor %}
+      {% else %}
+        <p>Tidak ada foto.</p>
+      {% endif %}
+    </div>
+
+    <!-- DESKRIPSI -->
+    <div class="detail-desc">
+      <p>{{ kegiatan.deskripsi }}</p>
+    </div>
+
+    <a href="{{ url_for('kegiatan_list') }}" class="btn-back">
+      ← Kembali
+    </a>
+
+  </div>
+</section>
+
+{% endblock %}

@@ -1,0 +1,48 @@
+{% extends 'admin/base.html' %}
+{% block content %}
+
+<div class="admin-card">
+    <div class="card-header">
+        <h3>Daftar Kegiatan</h3>
+        <a href="{{ url_for('add_kegiatan') }}" class="btn-add">+ Tambah Kegiatan</a>
+    </div>
+
+    <table>
+        <thead>
+            <tr>
+                <th>No</th>
+                <th>Judul</th>
+                <th>Tanggal</th>
+                <th style="text-align: center;">Foto</th>
+                <th style="text-align: center;">Aksi</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for k in kegiatan %}
+            <tr>
+                <td align="center">{{ loop.index }}</td>
+                <td>{{ k['judul'] }}</td>
+                <td>{{ k['tanggal'] }}</td>
+                <td align="center">
+                    {% set foto_list = get_foto(k['id']) %}
+                    {% if foto_list %}
+                        <img src="{{ get_path_kegiatan(foto_list[0]) }}" width="90" style="border: 1px solid #ddd; border-radius: 4px;">
+                    {% else %}
+                        <i style="color:#999;">Tidak ada foto</i>
+                    {% endif %}
+                </td>
+                <td align="center">
+                    <a href="{{ url_for('edit_kegiatan', id=k['id']) }}" class="btn-edit">Edit</a>
+                    <a href="{{ url_for('hapus_kegiatan', id=k['id']) }}" class="btn-delete" onclick="return confirm('Yakin hapus kegiatan ini?')">Hapus</a>
+                </td>
+            </tr>
+            {% else %}
+            <tr>
+                <td colspan="5" align="center">Belum ada kegiatan.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+{% endblock %}

@@ -1,0 +1,24 @@
+{% extends 'admin/base.html' %}
+
+{% block content %}
+<div class="admin-menu-grid">
+  <a href="{{ url_for('admin_pengajuan_list') }}" class="menu-card">
+    <div class="icon-circle">📩</div>
+    <h4>Pengajuan</h4>
+    <p>Kelola pesan dan pengajuan masuk</p>
+  </a>
+
+  <a href="{{ url_for('admin_prestasi_list') }}" class="menu-card">
+    <div class="icon-circle">🏆</div>
+    <h4>Prestasi</h4>
+    <p>Update daftar prestasi alumni</p>
+  </a>
+
+  <a href="{{ url_for('admin_kegiatan_list') }}" class="menu-card">
+    <div class="icon-circle">📅</div>
+    <h4>Kegiatan</h4>
+    <p>Tambah atau edit kegiatan sekolah</p>
+  </a>
+</div>
+
+{% endblock %}

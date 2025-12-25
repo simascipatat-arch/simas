@@ -1,0 +1,47 @@
+{% extends "public/base.html" %}
+{% block content %}
+
+<div class="section">
+  <h2 class="section-title">Daftar Prestasi</h2>
+
+  <div style="text-align:center; margin-bottom:30px;">
+    <a href="{{ url_for('kirim_prestasi') }}" class="btn-admin">
+      + Kirim Prestasi Anda
+    </a>
+  </div>
+
+  <div class="grid-3">
+    {% for p in prestasi %}
+    <div class="card prestasi-list-card">
+
+      <!-- THUMBNAIL -->
+      {% set foto_list = get_foto_prestasi(p.id) %}
+      {% if foto_list %}
+        <img 
+          src="{{ get_path_prestasi(foto_list[0]) }}" 
+          class="prestasi-thumb"
+          alt="Foto Prestasi">
+      {% else %}
+        <img 
+          src="{{ url_for('static', filename='img/default.jpg') }}" 
+          class="prestasi-thumb"
+          alt="Default">
+      {% endif %}
+
+      <div class="card-body">
+        <h3>{{ p.nama }}</h3>
+        <small>{{ p.bidang }}</small>
+        <p>{{ p.deskripsi[:90] }}...</p>
+
+        <!-- LINK DETAIL -->
+        <a href="{{ url_for('prestasi_detail', id=p.id) }}" class="detail-link">
+          Lihat Detail →
+        </a>
+      </div>
+
+    </div>
+    {% endfor %}
+  </div>
+</div>
+
+{% endblock %}

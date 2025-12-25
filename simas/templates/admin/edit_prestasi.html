@@ -1,0 +1,37 @@
+{% extends "admin/base.html" %}
+{% block content %}
+
+<h2>Edit Prestasi</h2>
+
+<form method="POST" enctype="multipart/form-data">
+
+    <label>Nama</label><br>
+    <input type="text" name="nama" value="{{ prestasi.nama }}" required><br><br>
+
+    <label>Bidang</label><br>
+    <input type="text" name="bidang" value="{{ prestasi.bidang }}" required><br><br>
+
+    <label>Deskripsi</label><br>
+    <textarea name="deskripsi" required>{{ prestasi.deskripsi }}</textarea><br><br>
+
+
+    <h4>Foto Saat Ini:</h4>
+    <div style="margin-bottom:10px;">
+        {% for f in fotos %}
+            <div style="display:inline-block; text-align:center; margin:5px;">
+                <img src="{{ url_for('static', filename='uploads/prestasi_multi/' ~ f.filename) }}"
+                     width="120" style="display:block; border-radius:6px;">
+            </div>
+        {% endfor %}
+    </div>
+
+    <label>Tambah Foto Baru (bisa pilih banyak)</label><br>
+    <input type="file" name="photos[]" multiple><br><br>
+
+    <button type="submit"
+            style="background:blue;color:white;padding:8px 12px;border-radius:6px;">
+        Simpan Perubahan
+    </button>
+</form>
+
+{% endblock %}

@@ -1,0 +1,33 @@
+{% extends "public/base.html" %}
+{% block content %}
+
+<div class="section detail-wrapper">
+
+  <h2 class="section-title detail-title">{{ prestasi.nama }}</h2>
+  <p class="detail-date" style="text-align:center;">
+    {{ prestasi.bidang }}
+  </p>
+
+  <!-- GALERI FOTO (UTUH, TIDAK CROP) -->
+  <div class="detail-gallery">
+    {% for f in fotos %}
+      <img 
+        src="{{ get_path_prestasi(f['filename']) }}"
+        alt="Foto Prestasi">
+    {% endfor %}
+  </div>
+
+  <!-- DESKRIPSI -->
+  <div class="detail-desc">
+    <p>{{ prestasi.deskripsi }}</p>
+  </div>
+
+  <div style="text-align:center;">
+    <a href="{{ url_for('prestasi_list') }}" class="btn-back">
+      ← Kembali ke Prestasi
+    </a>
+  </div>
+
+</div>
+
+{% endblock %}

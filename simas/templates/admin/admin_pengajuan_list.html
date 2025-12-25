@@ -1,0 +1,60 @@
+{% extends 'admin/base.html' %}
+{% block content %}
+
+<div class="admin-card">
+    <div class="card-header">
+        <h3>Pengajuan Prestasi Alumni</h3>
+    </div>
+
+    {% if not pengajuan %}
+        <p><i>Tidak ada pengajuan baru.</i></p>
+    {% else %}
+
+    <table>
+        <thead>
+            <tr>
+                <th>Nama</th>
+                <th>Bidang</th>
+                <th>Deskripsi</th>
+                <th style="text-align: center;">Foto</th>
+                <th style="text-align: center;">Aksi</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for p in pengajuan %}
+            <tr>
+                <td>{{ p.nama }}</td>
+                <td>{{ p.bidang }}</td>
+                <td>{{ p.deskripsi }}</td>
+
+                <td align="center">
+                    {% set fotos = get_foto_pengajuan(p.id) %}
+                    {% if fotos %}
+                        {% for filename in fotos %}
+                            <img src="{{ get_path_pengajuan(filename) }}" 
+                                 width="90" 
+                                 style="margin:3px; border: 1px solid #ddd; border-radius:6px;">
+                        {% endfor %}
+                    {% else %}
+                        <i>Tidak ada foto</i>
+                    {% endif %}
+                </td>
+
+                <td align="center">
+                    <a href="{{ url_for('approve_pengajuan', id=p.id) }}" class="btn-edit">
+                        Setujui
+                    </a>
+
+                    <a href="{{ url_for('reject_pengajuan', id=p.id) }}" class="btn-delete"
+                       onclick="return confirm('Yakin ingin menolak pengajuan ini?');">
+                        Tolak
+                    </a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% endif %}
+</div>
+
+{% endblock %}

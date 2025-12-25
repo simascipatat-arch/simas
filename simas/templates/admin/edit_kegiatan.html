@@ -1,0 +1,38 @@
+{% extends "admin/base.html" %}
+{% block content %}
+
+<h2>Edit Kegiatan</h2>
+
+<form method="post" enctype="multipart/form-data">
+
+    <label>Judul</label><br>
+    <input type="text" name="judul" value="{{ kegiatan.judul }}" required><br><br>
+
+    <label>Deskripsi</label><br>
+    <textarea name="deskripsi" required>{{ kegiatan.deskripsi }}</textarea><br><br>
+
+    <label>Tanggal</label><br>
+    <input type="date" name="tanggal" value="{{ kegiatan.tanggal }}" required><br><br>
+
+    <h3>Foto Saat Ini</h3>
+
+    {% if fotos %}
+        {% for f in fotos %}
+            <img src="{{ get_path_kegiatan(f['filename']) }}"
+                 width="150"
+                 style="margin:5px; border-radius:8px;">
+        {% endfor %}
+    {% else %}
+        <p><i>Tidak ada foto.</i></p>
+    {% endif %}
+
+    <br><br>
+
+    <label>Tambah Foto Baru:</label><br>
+    <input type="file" name="photos[]" multiple><br><br>
+
+    <button type="submit">Simpan Perubahan</button>
+
+</form>
+
+{% endblock %}

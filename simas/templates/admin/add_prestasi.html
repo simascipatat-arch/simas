@@ -1,0 +1,23 @@
+{% extends 'admin/base.html' %}
+{% block content %}
+
+<h2>Tambah Prestasi</h2>
+
+<form method="post" enctype="multipart/form-data">
+
+    <label>Nama</label><br>
+    <input type="text" name="nama" required><br><br>
+
+    <label>Bidang</label><br>
+    <input type="text" name="bidang" required><br><br>
+
+    <label>Deskripsi</label><br>
+    <textarea name="deskripsi" required></textarea><br><br>
+
+    <label>Upload Foto (bisa lebih dari 1)</label><br>
+    <input type="file" name="photos[]" multiple><br><br>
+
+    <button type="submit">Simpan</button>
+</form>
+
+{% endblock %}

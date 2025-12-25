@@ -1,0 +1,63 @@
+{% extends 'public/base.html' %}
+{% block content %}
+
+<div class="content-card">
+
+    <h2>Kontak Madrasah</h2>
+
+    <p>
+        Halaman ini disediakan sebagai sarana informasi dan komunikasi bagi
+        masyarakat yang ingin mengetahui lebih lanjut mengenai Madrasah Aliyah
+        Asy Syifa.
+    </p>
+
+    {% if kontak %}
+        <p>
+            <strong>Alamat:</strong><br>
+            {{ kontak['alamat'] }}<br>
+            <a href="https://maps.google.com/?q=MTs+Asy+Syifa+Bandung+Barat"
+               target="_blank"
+               style="color:#2E8B57;font-weight:600;">
+               Lihat lokasi di Google Maps
+            </a>
+        </p>
+
+        <p><strong>Telepon:</strong> {{ kontak['telepon'] }}</p>
+        <p><strong>Email:</strong> {{ kontak['email'] }}</p>
+
+        <p>
+            <strong>Instagram:</strong>
+            <a href="https://instagram.com/ma.asysyifa"
+               target="_blank"
+               style="color:#2E8B57;font-weight:600;">
+               @ma.asysyifa
+            </a>
+        </p>
+
+    {% else %}
+        <p>
+            <strong>Alamat:</strong><br>
+            JL. PASIR ANGIN RT. 01/11 DESA KERTAMUKTI KECAMATAN CIPATAT KABUPATEN BANDUNG BARAT<br>
+            <a href="https://maps.google.com/?q=MTs+Asy+Syifa+Bandung+Barat"
+               target="_blank"
+               style="color:#2E8B57;font-weight:600;">
+               Lihat lokasi di Google Maps
+            </a>
+        </p>
+
+        <p><strong>Telepon:</strong> 08XXXXXXXXXX</p>
+        <p><strong>Email:</strong> @XXXXXXXXXXX</p>
+
+        <p>
+            <strong>Instagram:</strong>
+            <a href="https://instagram.com/ma.asysyifa"
+               target="_blank"
+               style="color:#2E8B57;font-weight:600;">
+               @ma.asysyifa
+            </a>
+        </p>
+    {% endif %}
+
+</div>
+
+{% endblock %}

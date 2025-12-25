@@ -1,0 +1,42 @@
+{% extends "admin/base.html" %}
+{% block content %}
+
+<div class="admin-card">
+    <div class="card-header">
+        <h2>Kelola Prestasi Alumni</h2>
+        <a href="{{ url_for('add_prestasi') }}" class="btn-add">+ Tambah Prestasi</a>
+    </div>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Nama</th>
+                <th>Bidang</th>
+                <th style="text-align: center;">Foto</th>
+                <th style="text-align: center;">Aksi</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for p in prestasi %}
+            <tr>
+                <td>{{ p.nama }}</td>
+                <td>{{ p.bidang }}</td>
+                <td align="center">
+                    {% set foto_list = get_foto_prestasi(p.id) %} 
+                    {% if foto_list %}
+                        <img src="{{ get_path_prestasi(foto_list[0]) }}" width="80" style="border: 1px solid #ddd; border-radius: 4px;">
+                    {% else %}
+                        <span style="color: #999;">Tidak ada foto</span>
+                    {% endif %}
+                </td>
+                <td align="center">
+                    <a href="{{ url_for('edit_prestasi', id=p.id) }}" class="btn-edit">Edit</a>
+                    <a href="{{ url_for('hapus_prestasi', id=p.id) }}" class="btn-delete" onclick="return confirm('Yakin ingin menghapus?');">Hapus</a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+{% endblock %}

@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>{% block title %}SIMAS{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body class="islamic-theme">
+
+<header>
+  <div class="container">
+    <nav>
+      <div class="logo">
+        <a href="{{ url_for('index') }}">
+          <img src="{{ url_for('static', filename='img/logo.png') }}" alt="Logo" style="height: 40px; margin-right: 10px;">
+          <span>SIMAS</span>
+        </a>
+      </div>
+
+      <div class="nav-links">
+        <a href="{{ url_for('index') }}"
+           class="{{ 'active' if request.endpoint == 'index' else '' }}">
+          Beranda
+        </a>
+        <a href="{{ url_for('profil') }}">Profil</a>
+        <a href="{{ url_for('prestasi_list') }}"
+           class="{{ 'active' if request.endpoint == 'prestasi_list' else '' }}">
+          Prestasi
+        </a>
+
+        <a href="{{ url_for('kegiatan_list') }}"
+           class="{{ 'active' if request.endpoint == 'kegiatan_list' else '' }}">
+          Kegiatan
+        </a>
+
+        <a href="{{ url_for('kontak') }}">Kontak</a>
+
+        <a href="{{ url_for('login') }}" class="btn-admin">
+          Login
+        </a>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<main class="main-content">
+  {% block content %}{% endblock %}
+</main>
+
+<footer class="footer">
+  &copy; 2025 SIMAS - MA Asy Syifa
+</footer>
+
+</body>
+</html>

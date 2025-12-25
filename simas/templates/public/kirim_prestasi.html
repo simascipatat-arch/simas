@@ -1,0 +1,93 @@
+{% extends 'public/base.html' %}
+
+{% block content %}
+<div class="content-card prestasi-public">
+
+    <h2>🏆 Kirim Prestasi Anda</h2>
+    <p class="form-info">
+        Silakan isi data prestasi dengan benar. Data akan diverifikasi oleh admin
+        sebelum ditampilkan di website.
+    </p>
+
+    <form method="post" enctype="multipart/form-data" id="form-prestasi">
+
+        <div class="form-group">
+            <label for="nama_prestasi">Nama Prestasi <span>*</span></label>
+            <input type="text"
+                   id="nama_prestasi"
+                   name="nama"
+                   class="form-control"
+                   placeholder="Contoh: Juara 1 MTQ Tingkat Kabupaten"
+                   required>
+        </div>
+
+        <div class="form-group">
+            <label for="bidang_prestasi">Bidang Prestasi <span>*</span></label>
+            <!-- DIUBAH JADI MANUAL TANPA GANTI NAME -->
+            <input type="text"
+                   id="bidang_prestasi"
+                   name="bidang"
+                   class="form-control"
+                   placeholder="Contoh: Akademik / Olahraga / Keagamaan"
+                   required>
+        </div>
+
+        <div class="form-group">
+            <label for="deskripsi">Deskripsi Singkat</label>
+            <textarea id="deskripsi"
+                      name="deskripsi"
+                      class="form-control"
+                      rows="4"
+                      placeholder="Jelaskan singkat tentang prestasi yang diraih"></textarea>
+        </div>
+
+        <hr>
+
+        <h3>📎 Bukti Foto / Dokumen</h3>
+
+        <div id="photo-list">
+            <div class="photo-input">
+                <input type="file"
+                       name="photos[]"
+                       accept="image/*, application/pdf"
+                       class="form-control-file">
+            </div>
+        </div>
+
+        <button type="button"
+                id="add-photo"
+                class="btn-outline">
+            ➕ Tambah Foto / Dokumen
+        </button>
+
+        <hr>
+
+        <div class="form-action">
+            <button type="submit" class="btn-submit">
+                ✅ Simpan Prestasi
+            </button>
+        </div>
+
+    </form>
+</div>
+
+<script>
+document.getElementById('add-photo').addEventListener('click', function () {
+    const div = document.createElement('div');
+    div.className = 'photo-input';
+    div.innerHTML = `
+        <input type="file"
+               name="photos[]"
+               accept="image/*, application/pdf"
+               class="form-control-file">
+        <button type="button"
+                class="btn-remove"
+                onclick="this.parentElement.remove()">
+            Hapus
+        </button>
+    `;
+    document.getElementById('photo-list').appendChild(div);
+});
+</script>
+
+{% endblock %}

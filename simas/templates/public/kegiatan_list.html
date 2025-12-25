@@ -1,0 +1,36 @@
+{% extends "public/base.html" %}
+{% block content %}
+
+<section class="section">
+  <h2 class="section-title">Daftar Kegiatan</h2>
+
+  <div class="grid-3">
+
+    {% for k in kegiatan %}
+    <div class="card">
+
+      {% set fotos = get_foto(k.id) %}
+      {% if fotos %}
+        <img src="{{ get_path_kegiatan(fotos[0]) }}">
+      {% else %}
+        <img src="{{ url_for('static', filename='img/default.jpg') }}">
+      {% endif %}
+
+      <div class="card-body">
+        <h3>{{ k.judul }}</h3>
+        <small>{{ k.tanggal }}</small>
+        <p>{{ k.deskripsi[:90] }}...</p>
+
+        <a href="{{ url_for('kegiatan_detail', id=k.id) }}"
+           class="btn-detail">
+           Lihat Detail →
+        </a>
+      </div>
+
+    </div>
+    {% endfor %}
+
+  </div>
+</section>
+
+{% endblock %}

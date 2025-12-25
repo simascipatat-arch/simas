@@ -1,0 +1,74 @@
+{% extends 'public/base.html' %}
+
+{% block content %}
+
+<section class="hero">
+  <div class="hero-overlay"></div>
+
+  <div class="hero-content">
+    <h1>Sistem Informasi Madrasah Asy Syifa</h1>
+
+    <div class="hero-logo">
+      <img src="{{ url_for('static', filename='img/logo.png') }}" alt="Logo Madrasah">
+    </div>
+
+    <p>
+      Media informasi kegiatan, prestasi, dan layanan resmi
+      Madrasah Aliyah Asy Syifa
+    </p>
+
+    <div class="hero-action">
+      <a href="{{ url_for('kegiatan_list') }}" class="btn-hero primary">
+        Lihat Kegiatan
+      </a>
+      <a href="{{ url_for('prestasi_list') }}" class="btn-hero outline">
+        Prestasi
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <h2 class="section-title">Kegiatan Terbaru</h2>
+
+  <div class="grid-3">
+    {% for k in kegiatan %}
+    <div class="card">
+      {% set fotos = get_foto(k.id) %}
+      {% if fotos %}
+        <img src="{{ get_path_kegiatan(fotos[0]) }}" alt="Foto kegiatan">
+      {% else %}
+        <img src="{{ url_for('static', filename='img/default.jpg') }}" alt="Tidak ada foto">
+      {% endif %}
+
+      <div class="card-body">
+        <h3>{{ k.judul }}</h3>
+        <small>{{ k.tanggal }}</small>
+        <p>{{ k.deskripsi[:90] }}...</p>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="section">
+  <h2 class="section-title">Prestasi Alumni</h2>
+
+  <div class="grid-4">
+    {% for p in prestasi %}
+    <div class="prestasi-card">
+      {% set fotos = get_foto_prestasi(p.id) %}
+      {% if fotos %}
+        <img src="{{ get_path_prestasi(fotos[0]) }}" alt="Foto prestasi">
+      {% else %}
+        <img src="{{ url_for('static', filename='img/default.jpg') }}" alt="Tidak ada foto">
+      {% endif %}
+
+      <h4>{{ p.nama }}</h4>
+      <small>{{ p.bidang }}</small>
+    </div>
+    {% endfor %}
+  </div>
+</section>
+
+{% endblock %}
